@@ -4,11 +4,27 @@
 <meta name="description" content="รวมเกมวิชาภาษาไทย ม.6 กดเลือกเกมแล้วเล่นได้เลย">
 <meta property="og:type" content="website"><meta property="og:title" content="คลังเกมภาษาไทย ครูจอย"><meta property="og:description" content="รวมเกมวิชาภาษาไทย ม.6 กดเลือกเกมแล้วเล่นได้เลย"><meta property="og:url" content="https://arjareechoo07-prog.github.io/krujoy/"><meta property="og:image" content="https://arjareechoo07-prog.github.io/krujoy/khunchang.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap">
-<style>*{box-sizing:border-box}body{margin:0;background:#14213d;color:#fff;font-family:Kanit,sans-serif;line-height:1.5}main{max-width:1000px;margin:auto;padding:32px 16px}h1{margin:0;font-size:clamp(28px,6vw,44px);color:#ffd97a}h1+p{margin:4px 0 24px}span{white-space:nowrap}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}.g a{display:block;background:#fff;color:#14213d;border-radius:16px;overflow:hidden;text-decoration:none;font-weight:700;font-size:20px}.g a:focus-visible{outline:4px solid #ffd97a}.g img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}.g b{display:block;padding:12px 16px 14px}footer{margin-top:32px;font-size:15px}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;background:#14213d;color:#fff;font-family:Kanit,sans-serif;line-height:1.5}main{max-width:1000px;margin:auto;padding:32px 16px}h1{margin:0;font-size:clamp(28px,6vw,44px);color:#ffd97a}h1+p{margin:4px 0 24px}span{white-space:nowrap}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}.g a{display:block;background:#fff;color:#14213d;border-radius:16px;overflow:hidden;text-decoration:none;font-weight:700;font-size:20px}.g a:focus-visible{outline:4px solid #ffd97a}.g img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}.g b{display:block;padding:12px 16px 14px}.f{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.f button{font:700 17px Kanit,sans-serif;min-height:44px;padding:6px 20px;border:2px solid #ffd97a;border-radius:99px;background:none;color:#ffd97a;cursor:pointer}.f [aria-pressed=true]{background:#ffd97a;color:#14213d}.f button:focus-visible{outline:3px solid #fff;outline-offset:2px}h2{margin:24px 0 12px;font-size:26px;color:#ffd97a}.g{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.g small{display:block;font-weight:400;font-size:16px;color:#46536b}footer{margin-top:32px;font-size:15px}</style></head>
 <body><main><h1><span>คลังเกมภาษาไทย</span> <span>ครูจอย</span></h1><p><span>กดเลือกเกม</span><span>แล้วเล่นได้เลย</span></p>
-<div class="g">
-<a href="samkok.html"><img src="samkok.jpg" alt=""><b>ดินแดนสามก๊ก</b></a>
-<a href="khunchang.html"><img src="khunchang.jpg" alt=""><b>ขุนช้างขุนแผน</b></a>
-<a href="https://arjareechoo07-prog.github.io/thai-ride/"><img src="ride.jpg" alt=""><b>เกมปั่นจักรยานพิชิตภาษาไทย</b></a>
-</div>
-<footer><span>ครูอาจารี ชูสุวรรณ :</span> <span>ผู้สอนวิชาภาษาไทย ม.6 :</span> <span>โรงเรียนกระทุ่มแบน "วิเศษสมุทคุณ"</span></footer></main></body></html>
+<div class="f" id="f" role="group" aria-label="เลือกหมวด"></div><div id="list"><p>กำลังโหลดรายชื่อเกม</p></div>
+<footer><span>ครูอาจารี ชูสุวรรณ :</span> <span>ผู้สอนวิชาภาษาไทย ม.6 :</span> <span>โรงเรียนกระทุ่มแบน "วิเศษสมุทคุณ"</span></footer></main>
+<script>
+// รายชื่อเกมและหมวดทั้งหมดอยู่ในไฟล์ games.json
+(function(){
+var D,cat='',$=function(i){return document.getElementById(i)};
+function E(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function W(t){return String(t||'').split('|').map(function(x){return '<span>'+E(x)+'</span>'}).join('<wbr>')}
+function U(u){try{var x=new URL(u,location.href);return /^(https?|file):$/.test(x.protocol)?x.href:'#'}catch(e){return '#'}}
+function card(g){return '<a href="'+E(U(g['ลิงก์']))+'"><img src="'+E(U(g['ภาพ']))+'" alt=""><b>'+W(g['ชื่อ'])+'<small>'+W(g['เรื่อง'])+'</small></b></a>'}
+function draw(){
+  var G=D['เกม']||[],C=(D['หมวด']||[]).slice();
+  G.forEach(function(g){var c=g['หมวด']||'อื่น ๆ';if(C.indexOf(c)<0)C.push(c)});
+  C=C.filter(function(c){return G.some(function(g){return (g['หมวด']||'อื่น ๆ')===c})});
+  if(C.indexOf(cat)<0)cat='';
+  $('f').innerHTML='';[''].concat(C).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c||'ทั้งหมด';b.setAttribute('aria-pressed',c===cat);b.onclick=function(){cat=c;draw()};$('f').appendChild(b)});
+  $('list').innerHTML=C.filter(function(c){return !cat||c===cat}).map(function(c){return '<h2>'+E(c)+'</h2><div class="g">'+G.filter(function(g){return (g['หมวด']||'อื่น ๆ')===c}).map(card).join('')+'</div>'}).join('');
+}
+cat=new URLSearchParams(location.search).get('cat')||'';
+fetch('games.json?d='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;draw()}).catch(function(){$('list').innerHTML='<p>โหลดรายชื่อเกมไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง</p>'});
+})();
+</script></body></html>
