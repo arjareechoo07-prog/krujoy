@@ -16,6 +16,13 @@
       "ลิงก์": "khunchang.html"
     },
     {
+      "ชื่อ": "ลำนำเห่เรือ",
+      "เรื่อง": "กาพย์เห่เรือ|เจ้าฟ้ากุ้ง",
+      "หมวด": "วรรณคดี",
+      "ภาพ": "https://arjareechoo07-prog.github.io/he-ruea/cover.jpg",
+      "ลิงก์": "https://arjareechoo07-prog.github.io/he-ruea/"
+    },
+    {
       "ชื่อ": "ปั่นพิชิต|คำสะกด",
       "เรื่อง": "การสะกดคำ",
       "หมวด": "หลักภาษา",
@@ -28,6 +35,13 @@
       "หมวด": "หลักภาษา",
       "ภาพ": "wohan.jpg",
       "ลิงก์": "https://arjareechoo07-prog.github.io/thai-ride/wohan.html"
+    },
+    {
+      "ชื่อ": "อาถรรพ์|ป่าโวหาร",
+      "เรื่อง": "โวหารภาพพจน์",
+      "หมวด": "หลักภาษา",
+      "ภาพ": "athan.jpg",
+      "ลิงก์": "https://arthan-pa-wohan.arjaree-choo07.workers.dev/"
     }
   ]
 }
